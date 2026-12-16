@@ -1,0 +1,6 @@
+{
+  "name": "Nutrien Refinery",
+  "description": "Nutrien Refinery (Nutrien Minerals Limited) — Uganda's licensed precious metals refinery for gold assaying, smelting, refining, bullion production, Dedicated Transaction Accounts, and international gold trading.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
