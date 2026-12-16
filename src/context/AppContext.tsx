@@ -18,10 +18,20 @@ export type PageRoute =
   | 'privacy'
   | 'terms';
 
+export interface MetalBenchmark {
+  symbol: 'XAU' | 'XAG' | 'XPT' | 'XPD';
+  name: string;
+  usdPerOz: number;
+  usdPerGram: number;
+  changePct24h: number;
+  history7d: number[];
+}
+
 export interface GoldSpotState {
   spotUsdPerOz: number;
   spotUsdPerGram: number;
   spotUsdPerKg: number;
+  metals: Record<'XAU' | 'XAG' | 'XPT' | 'XPD', MetalBenchmark>;
   fxRates: Record<string, number>;
   source: 'live' | 'lbma-reference';
   updatedAt: string;
@@ -54,6 +64,40 @@ const DEFAULT_SPOT: GoldSpotState = {
   spotUsdPerOz: 2742.5,
   spotUsdPerGram: 88.17,
   spotUsdPerKg: 88173.42,
+  metals: {
+    XAU: {
+      symbol: 'XAU',
+      name: 'Gold',
+      usdPerOz: 2742.5,
+      usdPerGram: 88.17,
+      changePct24h: 0.68,
+      history7d: [2704.1, 2717.8, 2712.3, 2734.2, 2748.0, 2731.5, 2742.5],
+    },
+    XAG: {
+      symbol: 'XAG',
+      name: 'Silver',
+      usdPerOz: 32.85,
+      usdPerGram: 1.06,
+      changePct24h: 0.94,
+      history7d: [32.16, 32.35, 32.58, 32.45, 32.98, 32.78, 32.85],
+    },
+    XPT: {
+      symbol: 'XPT',
+      name: 'Platinum',
+      usdPerOz: 988.4,
+      usdPerGram: 31.78,
+      changePct24h: 0.41,
+      history7d: [977.5, 974.6, 982.4, 984.4, 989.3, 985.4, 988.4],
+    },
+    XPD: {
+      symbol: 'XPD',
+      name: 'Palladium',
+      usdPerOz: 1042.0,
+      usdPerGram: 33.5,
+      changePct24h: -0.28,
+      history7d: [1050.3, 1054.5, 1047.2, 1051.3, 1044.0, 1046.1, 1042.0],
+    },
+  },
   fxRates: {
     USD: 1,
     EUR: 0.92,

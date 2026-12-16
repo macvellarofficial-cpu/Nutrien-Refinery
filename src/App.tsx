@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AlertTriangle, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { AppProvider, useApp, type PageRoute } from './context/AppContext.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import { LoadingScreen } from './components/LoadingScreen.tsx';
@@ -10,6 +11,8 @@ import { QuoteModal } from './components/QuoteModal.tsx';
 import { PrintableInvoiceModal } from './components/PrintableInvoiceModal.tsx';
 import { SlotBookingPage } from './components/SlotBookingPage.tsx';
 import { ClientPortal } from './components/ClientPortal.tsx';
+import { GoldSpotlightCursor, PageScrollProgress } from './components/MotionPrimitives.tsx';
+import { FloatingContactLauncher } from './components/FloatingContactLauncher.tsx';
 import {
   AboutPage,
   ContactPage,
@@ -113,36 +116,52 @@ function ActivePageRouter() {
     };
   }, [page]);
 
-  switch (page) {
-    case 'home':
-      return <HomePage />;
-    case 'about':
-      return <AboutPage />;
-    case 'services':
-      return <ServicesPage />;
-    case 'laboratory':
-      return <LaboratoryPage />;
-    case 'investment-programs':
-      return <InvestmentProgramsPage />;
-    case 'book-slot':
-      return <SlotBookingPage />;
-    case 'gold-trading':
-      return <GoldTradingPage />;
-    case 'news':
-      return <NewsPage />;
-    case 'gallery':
-      return <GalleryPage />;
-    case 'contact':
-      return <ContactPage />;
-    case 'portal':
-      return <ClientPortal />;
-    case 'privacy':
-      return <LegalPage mode="privacy" />;
-    case 'terms':
-      return <LegalPage mode="terms" />;
-    default:
-      return <HomePage />;
-  }
+  const renderPage = () => {
+    switch (page) {
+      case 'home':
+        return <HomePage />;
+      case 'about':
+        return <AboutPage />;
+      case 'services':
+        return <ServicesPage />;
+      case 'laboratory':
+        return <LaboratoryPage />;
+      case 'investment-programs':
+        return <InvestmentProgramsPage />;
+      case 'book-slot':
+        return <SlotBookingPage />;
+      case 'gold-trading':
+        return <GoldTradingPage />;
+      case 'news':
+        return <NewsPage />;
+      case 'gallery':
+        return <GalleryPage />;
+      case 'contact':
+        return <ContactPage />;
+      case 'portal':
+        return <ClientPortal />;
+      case 'privacy':
+        return <LegalPage mode="privacy" />;
+      case 'terms':
+        return <LegalPage mode="terms" />;
+      default:
+        return <HomePage />;
+    }
+  };
+
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={page}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -6 }}
+        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {renderPage()}
+      </motion.div>
+    </AnimatePresence>
+  );
 }
 
 export default function App() {
@@ -150,6 +169,8 @@ export default function App() {
     <ErrorBoundary>
       <AppProvider>
         <LoadingScreen />
+        <PageScrollProgress />
+        <GoldSpotlightCursor />
         <div className="min-h-screen flex flex-col">
           <QuotaAlertBanner />
           <Navbar />
@@ -158,6 +179,7 @@ export default function App() {
             <ActivePageRouter />
           </main>
           <Footer />
+          <FloatingContactLauncher />
           <QuoteModal />
           <PrintableInvoiceModal />
         </div>

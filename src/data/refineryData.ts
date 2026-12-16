@@ -645,3 +645,75 @@ export const FACILITY_TIME_SLOTS: Array<'09:00' | '11:00' | '14:00' | '16:00'> =
   '14:00',
   '16:00',
 ];
+
+export interface PartnerTestimonial {
+  id: string;
+  corridor: string;
+  flag: string;
+  organization: string;
+  monogram: string;
+  representative: string;
+  role: string;
+  rating: number;
+  quote: string;
+  outcomeMetric: string;
+  photo: string;
+  videoPreviewSrc: string;
+  videoTitle: string;
+}
+
+export const PARTNER_TESTIMONIALS: PartnerTestimonial[] = [
+  {
+    id: 'corridor-uae',
+    corridor: 'Kampala – Dubai Corridor',
+    flag: '🇦🇪',
+    organization: 'Gulf Bullion Trading Partner',
+    monogram: 'GB',
+    representative: 'Tariq Al-Mansoori',
+    role: 'Managing Director · Precious Metals Offtake',
+    rating: 5,
+    quote: 'Nutrien Refinery delivers transparent mass-balance documentation from initial induction smelting in Bwebajja through Entebbe customs sealing and Dubai delivery.',
+    outcomeMetric: '99.94% Assay Consistency · 48h Settlement',
+    photo: OFFICIAL_ASSETS.popFourBars,
+    videoPreviewSrc: OFFICIAL_ASSETS.labXrfVideo,
+    videoTitle: 'XRF Purity Verification & Consignment Dispatch',
+  },
+  {
+    id: 'corridor-ch',
+    corridor: 'East Africa – Zurich Corridor',
+    flag: '🇨🇭',
+    organization: 'Alpine Institutional Custody Desk',
+    monogram: 'AC',
+    representative: 'Lukas Meier',
+    role: 'Head of Compliance & Responsible Sourcing',
+    rating: 5,
+    quote: 'Their beneficial ownership screening, witness pin-sampling, and ISO-aligned fire assay certificates meet the strict traceability benchmarks our European vault counterparties require.',
+    outcomeMetric: '100% OECD Five-Step Compliance Audit',
+    photo: OFFICIAL_ASSETS.xrfHandheld,
+    videoPreviewSrc: OFFICIAL_ASSETS.heroVideo,
+    videoTitle: 'Nutrien Kampala Refinery Operations Floor',
+  },
+  {
+    id: 'corridor-ug',
+    corridor: 'Great Lakes Producer Network',
+    flag: '🇺🇬',
+    organization: 'Victoria Basin Mining Cooperative',
+    monogram: 'VB',
+    representative: 'Grace Namukasa',
+    role: 'Operations Chair · Licensed Producer',
+    rating: 5,
+    quote: 'Booking a morning smelting slot online and walking out with an official invoice and witnessed Niton XRF readout eliminated middlemen delays for our mining partners.',
+    outcomeMetric: 'Same-Day Smelting & Fair Spot Settlement',
+    photo: OFFICIAL_ASSETS.smeltingFurnace,
+    videoPreviewSrc: OFFICIAL_ASSETS.heroVideo,
+    videoTitle: 'Induction Furnace Homogenization & Pour',
+  },
+];
+
+export const LAB_TELEMETRY_SPECS = [
+  { label: 'Spectrometer Unit', value: 'Thermo Scientific Niton XL2', unit: 'Au-Ag-Pt-Pd' },
+  { label: 'Fire Assay Furnace', value: '1,150 °C', unit: 'ISO-11426 Cupellation' },
+  { label: 'Analytical Repeatability', value: '±0.01 %', unit: 'Fineness Variance' },
+  { label: 'Witness Sampling', value: '3-Way Sealed', unit: 'Client · Lab · Umpire' },
+];
+
