@@ -671,8 +671,8 @@ export function NewsPage() {
       </div>
 
       {selectedArticle && (
-        <div className="fixed inset-0 z-[80] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl max-h-[88vh] rounded-2xl border border-[#D4AF37]/40 bg-white dark:bg-[#171717] overflow-hidden flex flex-col">
+        <div className="fixed inset-0 z-[80] bg-black/75 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="w-full max-w-2xl max-h-[90dvh] rounded-2xl border border-[#D4AF37]/40 bg-white dark:bg-[#171717] overflow-hidden flex flex-col my-auto">
             {/* Article Reading Progress Bar */}
             <div className="h-1 bg-black/10 dark:bg-white/10 shrink-0">
               <div
@@ -686,13 +686,18 @@ export function NewsPage() {
               onScroll={handleModalScroll}
               className="overflow-y-auto flex-1"
             >
-              <img src={selectedArticle.image} alt={selectedArticle.title} referrerPolicy="no-referrer" className="w-full h-56 object-cover" />
-              <div className="p-6 sm:p-8 space-y-4">
-                <div className="flex items-center justify-between">
+              <img src={selectedArticle.image} alt={selectedArticle.title} referrerPolicy="no-referrer" className="w-full h-48 sm:h-56 object-cover" />
+              <div className="p-5 sm:p-8 space-y-4">
+                <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-[#0B5D3B] dark:text-[#D4AF37]">
                     {selectedArticle.category} · {selectedArticle.date} · {selectedArticle.readTime}
                   </span>
-                  <button type="button" onClick={() => setSelectedArticle(null)} className="p-1.5 rounded-lg hover:bg-black/10 dark:hover:bg-white/10">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedArticle(null)}
+                    className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg hover:bg-black/10 dark:hover:bg-white/10 shrink-0"
+                    aria-label="Close Article"
+                  >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
@@ -799,14 +804,19 @@ export function GalleryPage() {
       </div>
 
       {lightbox && (
-        <div className="fixed inset-0 z-[85] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-4xl rounded-2xl bg-[#151515] border border-[#D4AF37]/35 overflow-hidden text-white shadow-2xl">
-            <div className="px-5 py-3.5 flex items-center justify-between border-b border-white/10">
-              <div>
+        <div className="fixed inset-0 z-[85] bg-black/85 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="w-full max-w-4xl max-h-[92dvh] overflow-y-auto rounded-2xl bg-[#151515] border border-[#D4AF37]/35 text-white shadow-2xl my-auto">
+            <div className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2 border-b border-white/10">
+              <div className="min-w-0">
                 <p className="text-xs text-[#D4AF37] font-semibold">{lightbox.category}</p>
-                <p className="font-display font-bold text-sm">{lightbox.title}</p>
+                <p className="font-display font-bold text-sm truncate">{lightbox.title}</p>
               </div>
-              <button type="button" onClick={() => setLightbox(null)} className="p-1.5 rounded hover:bg-white/10">
+              <button
+                type="button"
+                onClick={() => setLightbox(null)}
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded hover:bg-white/10 shrink-0"
+                aria-label="Close Media Preview"
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -979,9 +989,9 @@ export function ContactPage() {
                 <textarea rows={5} required value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Write your inquiry for the Nutrien Refinery operations & compliance team..." className="w-full px-3.5 py-2.5 rounded-lg border border-black/15 dark:border-white/15 bg-[#F8F7F4] dark:bg-[#111111] text-sm" />
               </label>
               {err && <p className="text-red-500 text-xs">{err}</p>}
-              <div className="flex items-center justify-between pt-2">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
                 <span className="text-[11px] text-zinc-500">Recipient: {COMPANY_INFO.email}</span>
-                <MagneticButton type="submit" disabled={submitting} variant="gold">
+                <MagneticButton type="submit" disabled={submitting} variant="gold" className="w-full sm:w-auto justify-center">
                   <Send className="w-4 h-4" />
                   <span>{submitting ? 'Sending...' : 'Send to info@nutrienrefinery.com'}</span>
                 </MagneticButton>

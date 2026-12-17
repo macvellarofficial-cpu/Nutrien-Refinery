@@ -210,6 +210,20 @@ function generateId(prefix: string): string {
   return `${prefix}-${Date.now().toString(36).toUpperCase()}-${rand}`;
 }
 
+async function getOptionalAuthHeaders(): Promise<Record<string, string>> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  const current = auth.currentUser;
+  if (current) {
+    try {
+      const token = await current.getIdToken();
+      headers['Authorization'] = `Bearer ${token}`;
+    } catch {
+      // Guest fallback
+    }
+  }
+  return headers;
+}
+
 export async function dispatchEmailNotification(payload: {
   kind: string;
   refCode: string;
@@ -305,6 +319,24 @@ export async function submitKycSubmission(
         createdAt: serverTimestamp(),
       });
     }
+
+    void getOptionalAuthHeaders().then((headers) =>
+      fetch('/api/portal/kyc', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          fullName: input.fullName.trim().slice(0, 120),
+          companyName: input.companyName.trim().slice(0, 160),
+          registrationNumber: input.registrationNumber.trim().slice(0, 80),
+          country: input.country.trim().slice(0, 80),
+          idType: input.idType,
+          idNumber: input.idNumber.trim().slice(0, 64),
+          idDocumentName: input.idDocumentName.trim().slice(0, 160),
+          companyDocName: input.companyDocName.trim().slice(0, 160),
+          sourceOfFunds: input.sourceOfFunds.trim().slice(0, 1000),
+        }),
+      }).catch(() => {})
+    );
 
     void dispatchEmailNotification({
       kind: 'kyc_submission',
@@ -408,6 +440,20 @@ export async function createClientTransaction(
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
     });
+    void getOptionalAuthHeaders().then((headers) =>
+      fetch('/api/portal/assays', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          txRef: txId,
+          clientName: input.clientName.trim().slice(0, 140),
+          dtaTier: input.dtaTier,
+          materialType: input.materialType.trim().slice(0, 80),
+          grossWeightGrams: Number(input.grossWeightGrams),
+          notes: (input.notes ?? '').trim().slice(0, 800),
+        }),
+      }).catch(() => {})
+    );
     return txId;
   } catch (error) {
     handleFirestoreError(error, OperationType.CREATE, path);
@@ -449,6 +495,13 @@ export async function updateTransactionStageForAdmin(
       payload.notes = updates.notes.slice(0, 800);
     }
     await updateDoc(doc(db, 'transactions', txId), payload);
+    void getOptionalAuthHeaders().then((headers) =>
+      fetch(`/api/portal/assays/${encodeURIComponent(txId)}`, {
+        method: 'PATCH',
+        headers,
+        body: JSON.stringify(updates),
+      }).catch(() => {})
+    );
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, path);
   }
@@ -502,11 +555,22 @@ export async function sendGeneralMessage(
 
 export async function fetchReservedSlotsForDate(slotDate: string): Promise<string[]> {
   const path = 'slotAvailability';
+  const sqlSlotsPromise = fetch(`/api/slots?date=${encodeURIComponent(slotDate)}`)
+    .then(async (res) => {
+      if (!res.ok) return [] as string[];
+      const json = (await res.json()) as { reservedTimes?: string[] };
+      return Array.isArray(json.reservedTimes) ? json.reservedTimes : [];
+    })
+    .catch(() => [] as string[]);
+
   try {
     const q = query(collection(db, path), where('slotDate', '==', slotDate), limit(20));
-    const snap = await getDocs(q);
-    return snap.docs.map((d) => (d.data() as { slotTime: string }).slotTime);
+    const [snap, sqlTimes] = await Promise.all([getDocs(q), sqlSlotsPromise]);
+    const firestoreTimes = snap.docs.map((d) => (d.data() as { slotTime: string }).slotTime);
+    return Array.from(new Set([...firestoreTimes, ...sqlTimes]));
   } catch (error) {
+    const sqlTimes = await sqlSlotsPromise;
+    if (sqlTimes.length > 0) return sqlTimes;
     handleFirestoreError(error, OperationType.LIST, path);
   }
 }
@@ -565,6 +629,20 @@ export async function createSlotBookingWithLock(input: {
   };
 
   try {
+    const headers = await getOptionalAuthHeaders();
+    const sqlRes = await fetch('/api/bookings', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        ...firestoreBookingPayload,
+        serviceCategory: input.serviceCategory,
+      }),
+    }).catch(() => null);
+
+    if (sqlRes && sqlRes.status === 409) {
+      throw new Error('Selected slot window is already reserved.');
+    }
+
     const batch = writeBatch(db);
     batch.set(doc(db, 'slotAvailability', slotKey), {
       slotKey,
@@ -600,6 +678,9 @@ export async function createSlotBookingWithLock(input: {
 
     return record;
   } catch (error) {
+    if (error instanceof Error && error.message.includes('already reserved')) {
+      throw error;
+    }
     handleFirestoreError(error, OperationType.WRITE, `slotBookings/${bookingRef}`);
   }
 }
@@ -638,6 +719,13 @@ export async function updateBookingStatusForAdmin(
   const path = `slotBookings/${bookingRef}`;
   try {
     await updateDoc(doc(db, 'slotBookings', bookingRef), { status });
+    void getOptionalAuthHeaders().then((headers) =>
+      fetch(`/api/portal/bookings/${encodeURIComponent(bookingRef)}`, {
+        method: 'PATCH',
+        headers,
+        body: JSON.stringify({ status }),
+      }).catch(() => {})
+    );
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, path);
   }
@@ -675,6 +763,25 @@ export async function submitInquiry(input: {
       status: 'new',
       createdAt: serverTimestamp(),
     });
+
+    void getOptionalAuthHeaders().then((headers) =>
+      fetch('/api/inquiries', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          refCode,
+          inquiryType: input.inquiryType,
+          fullName: input.fullName.trim().slice(0, 120),
+          companyName: input.companyName?.trim().slice(0, 160),
+          email: input.email.trim().slice(0, 160),
+          phone: input.phone.trim().slice(0, 40),
+          country: input.country?.trim().slice(0, 80),
+          serviceOrTier: input.serviceOrTier?.trim().slice(0, 120),
+          estimatedVolume: input.estimatedVolume?.trim().slice(0, 120),
+          message: input.message.trim().slice(0, 2000),
+        }),
+      }).catch(() => {})
+    );
 
     const dispatch = await dispatchEmailNotification({
       kind: input.inquiryType,
@@ -719,6 +826,13 @@ export async function updateInquiryStatusForAdmin(
   const path = `inquiries/${refCode}`;
   try {
     await updateDoc(doc(db, 'inquiries', refCode), { status });
+    void getOptionalAuthHeaders().then((headers) =>
+      fetch(`/api/portal/inquiries/${encodeURIComponent(refCode)}`, {
+        method: 'PATCH',
+        headers,
+        body: JSON.stringify({ status }),
+      }).catch(() => {})
+    );
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, path);
   }

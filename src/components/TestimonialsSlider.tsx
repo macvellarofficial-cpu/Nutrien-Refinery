@@ -33,7 +33,7 @@ export function TestimonialsSlider() {
             <button
               type="button"
               onClick={prev}
-              className="p-2.5 rounded-lg border border-black/10 dark:border-white/15 hover:border-[#D4AF37] transition"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg border border-black/10 dark:border-white/15 hover:border-[#D4AF37] transition"
               aria-label="Previous Partner Story"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -41,7 +41,7 @@ export function TestimonialsSlider() {
             <button
               type="button"
               onClick={next}
-              className="p-2.5 rounded-lg border border-black/10 dark:border-white/15 hover:border-[#D4AF37] transition"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg border border-black/10 dark:border-white/15 hover:border-[#D4AF37] transition"
               aria-label="Next Partner Story"
             >
               <ChevronRight className="w-4 h-4" />
@@ -56,7 +56,7 @@ export function TestimonialsSlider() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -18 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch rounded-2xl border border-[#D4AF37]/35 bg-[#F8F7F4] dark:bg-[#191919] p-6 sm:p-8 shadow-lg"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch rounded-2xl border border-[#D4AF37]/35 bg-[#F8F7F4] dark:bg-[#191919] p-5 sm:p-8 shadow-lg"
           >
             {/* Left Quote & Institutional Identity */}
             <div className="lg:col-span-7 flex flex-col justify-between gap-6">
@@ -70,7 +70,7 @@ export function TestimonialsSlider() {
                   </div>
                 </div>
 
-                <blockquote className="text-lg sm:text-xl font-medium text-[#121212] dark:text-white leading-relaxed">
+                <blockquote className="text-base sm:text-xl font-medium text-[#121212] dark:text-white leading-relaxed">
                   &ldquo;{current.quote}&rdquo;
                 </blockquote>
 
@@ -81,7 +81,7 @@ export function TestimonialsSlider() {
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-black/10 dark:border-white/10">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-full bg-[#121212] border border-[#D4AF37]/50 text-[#F3DF8D] font-display font-bold text-sm flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-full bg-[#121212] border border-[#D4AF37]/50 text-[#F3DF8D] font-display font-bold text-sm flex items-center justify-center shrink-0">
                     {current.monogram}
                   </div>
                   <div>
@@ -135,8 +135,8 @@ export function TestimonialsSlider() {
               key={item.id}
               type="button"
               onClick={() => setActiveIdx(idx)}
-              className={`h-2 rounded-full transition-all ${
-                idx === activeIdx ? 'w-8 bg-[#D4AF37]' : 'w-2 bg-black/15 dark:bg-white/20'
+              className={`h-2.5 rounded-full transition-all ${
+                idx === activeIdx ? 'w-8 bg-[#D4AF37]' : 'w-2.5 bg-black/15 dark:bg-white/20'
               }`}
               aria-label={`Select ${item.corridor}`}
             />
@@ -145,14 +145,19 @@ export function TestimonialsSlider() {
       </div>
 
       {videoModal && (
-        <div className="fixed inset-0 z-[90] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-3xl rounded-xl bg-[#151515] border border-[#D4AF37]/40 overflow-hidden text-white">
-            <div className="px-5 py-3.5 flex items-center justify-between border-b border-white/10">
-              <div>
+        <div className="fixed inset-0 z-[90] bg-black/85 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="w-full max-w-3xl max-h-[92dvh] overflow-y-auto rounded-xl bg-[#151515] border border-[#D4AF37]/40 text-white my-auto">
+            <div className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2 border-b border-white/10">
+              <div className="min-w-0">
                 <p className="text-[11px] text-[#D4AF37]">{videoModal.corridor}</p>
-                <p className="font-display font-bold text-sm">{videoModal.videoTitle}</p>
+                <p className="font-display font-bold text-sm truncate">{videoModal.videoTitle}</p>
               </div>
-              <button type="button" onClick={() => setVideoModal(null)} className="p-1.5 rounded hover:bg-white/10">
+              <button
+                type="button"
+                onClick={() => setVideoModal(null)}
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded hover:bg-white/10 shrink-0"
+                aria-label="Close Video"
+              >
                 <X className="w-4 h-4" />
               </button>
             </div>

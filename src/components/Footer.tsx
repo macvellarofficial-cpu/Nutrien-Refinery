@@ -100,19 +100,19 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Column 2: Refinery Divisions */}
+        {/* Column 2: Mineral Divisions & Operations */}
         <div className="lg:col-span-2 space-y-3">
           <h3 className="font-display font-bold text-xs uppercase tracking-[0.18em] text-white">
-            Operations
+            Minerals
           </h3>
           <ul className="space-y-2 text-xs">
             {[
-              { label: t.nav.about, route: 'about' as const },
+              { label: 'All Mineral Divisions', route: 'minerals' as const },
+              { label: '01. Gold Refining', route: 'mineral-gold' as const },
+              { label: '02. Gemstones', route: 'mineral-gemstones' as const },
+              { label: '03. Coltan (Ta2O5)', route: 'mineral-coltan' as const },
+              { label: '04. Copper Cathode', route: 'mineral-copper-cathode' as const },
               { label: t.nav.services, route: 'services' as const },
-              { label: t.nav.laboratory, route: 'laboratory' as const },
-              { label: t.nav.programs, route: 'investment-programs' as const },
-              { label: t.nav.bookSlot, route: 'book-slot' as const },
-              { label: t.nav.goldTrading, route: 'gold-trading' as const },
             ].map((item) => (
               <li key={item.route}>
                 <button
@@ -127,18 +127,18 @@ export function Footer() {
           </ul>
         </div>
 
-        {/* Column 3: Governance & Media */}
+        {/* Column 3: Operations & Governance */}
         <div className="lg:col-span-2 space-y-3">
           <h3 className="font-display font-bold text-xs uppercase tracking-[0.18em] text-white">
             Governance
           </h3>
           <ul className="space-y-2 text-xs">
             {[
+              { label: t.nav.laboratory, route: 'laboratory' as const },
+              { label: t.nav.programs, route: 'investment-programs' as const },
+              { label: t.nav.bookSlot, route: 'book-slot' as const },
               { label: t.nav.portal, route: 'portal' as const },
               { label: t.nav.news, route: 'news' as const },
-              { label: t.nav.gallery, route: 'gallery' as const },
-              { label: t.nav.contact, route: 'contact' as const },
-              { label: 'Privacy Policy', route: 'privacy' as const },
               { label: 'Terms & KYC/AML', route: 'terms' as const },
             ].map((item) => (
               <li key={item.route}>

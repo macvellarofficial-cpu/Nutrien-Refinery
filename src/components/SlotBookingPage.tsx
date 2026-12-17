@@ -200,7 +200,7 @@ export function SlotBookingPage() {
                     type="button"
                     disabled={isTaken}
                     onClick={() => setSlotTime(slot)}
-                    className={`p-3 rounded-lg border text-center transition ${
+                    className={`p-3 min-h-[60px] rounded-lg border text-center transition ${
                       isTaken
                         ? 'border-red-500/30 bg-red-500/10 text-zinc-400 cursor-not-allowed opacity-65'
                         : isPicked

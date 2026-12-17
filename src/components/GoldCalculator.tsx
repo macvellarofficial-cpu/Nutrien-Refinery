@@ -46,14 +46,14 @@ function MetalTrendChart({ metal }: { metal: MetalBenchmark }) {
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-1 text-xs">
         <span className="text-zinc-500">7-Session Benchmark Curve ({metal.symbol})</span>
         <span className="font-mono-tabular font-semibold text-[#0B5D3B] dark:text-[#D4AF37]">
           {activeDay}: ${activePoint.val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/oz
         </span>
       </div>
 
-      <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-32 overflow-visible cursor-crosshair">
+      <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-32 overflow-visible cursor-crosshair touch-pan-y">
         <defs>
           <linearGradient id={`area-${metal.symbol}`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#D4AF37" stopOpacity="0.34" />
@@ -107,6 +107,8 @@ function MetalTrendChart({ metal }: { metal: MetalBenchmark }) {
               fill="transparent"
               onMouseEnter={() => setHoverIdx(idx)}
               onMouseLeave={() => setHoverIdx(null)}
+              onClick={() => setHoverIdx(idx)}
+              onTouchStart={() => setHoverIdx(idx)}
             />
           </g>
         ))}
@@ -146,7 +148,7 @@ export function GoldCalculator() {
   return (
     <div className="space-y-8">
       {/* 4 Precious Metals Spot Strip (XAU · XAG · XPT · XPD) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {METAL_ORDER.map((sym, idx) => {
           const m = goldSpot.metals?.[sym];
           if (!m) return null;
@@ -157,13 +159,13 @@ export function GoldCalculator() {
               <button
                 type="button"
                 onClick={() => setSelectedMetal(sym)}
-                className={`w-full p-4 rounded-xl border text-left transition luxury-card ${
+                className={`w-full p-3.5 sm:p-4 rounded-xl border text-left transition luxury-card min-w-0 ${
                   isSelected
                     ? 'border-[#D4AF37] bg-[#D4AF37]/10 dark:bg-[#D4AF37]/12 shadow-[0_10px_30px_rgba(212,175,55,0.12)]'
                     : 'border-black/10 dark:border-white/10 bg-white dark:bg-[#171717] hover:border-[#D4AF37]/50'
                 }`}
               >
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-1 text-xs">
                   <span className="font-display font-bold text-[#121212] dark:text-white">
                     {m.name} <span className="font-mono-tabular text-zinc-500">({m.symbol})</span>
                   </span>
@@ -177,7 +179,7 @@ export function GoldCalculator() {
                     {m.changePct24h.toFixed(2)}%
                   </span>
                 </div>
-                <p className="font-mono-tabular font-extrabold text-xl text-[#121212] dark:text-[#F3DF8D] mt-2">
+                <p className="font-mono-tabular font-extrabold text-lg sm:text-xl text-[#121212] dark:text-[#F3DF8D] mt-2">
                   ${m.usdPerOz.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   <span className="text-[11px] font-normal text-zinc-500"> / oz</span>
                 </p>
@@ -192,13 +194,13 @@ export function GoldCalculator() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Live Chart & FX Benchmark Card */}
-        <div className="lg:col-span-5 p-6 rounded-2xl border border-[#D4AF37]/35 bg-white dark:bg-[#161616] space-y-5 shadow-sm">
+        <div className="lg:col-span-5 p-5 sm:p-6 rounded-2xl border border-[#D4AF37]/35 bg-white dark:bg-[#161616] space-y-5 shadow-sm">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0B5D3B] dark:text-[#D4AF37]">
                 {activeMetal.name} ({activeMetal.symbol}) Spot Benchmark
               </p>
-              <p className="font-mono-tabular font-extrabold text-3xl sm:text-4xl text-[#121212] dark:text-white mt-1.5">
+              <p className="font-mono-tabular font-extrabold text-2xl sm:text-4xl text-[#121212] dark:text-white mt-1.5">
                 ${activeMetal.usdPerOz.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 <span className="text-sm font-normal text-zinc-500"> / troy oz</span>
               </p>
@@ -206,8 +208,9 @@ export function GoldCalculator() {
             <button
               type="button"
               onClick={() => void refreshGoldSpot()}
-              className="p-2.5 rounded-lg border border-black/10 dark:border-white/15 hover:border-[#D4AF37] transition"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg border border-black/10 dark:border-white/15 hover:border-[#D4AF37] transition shrink-0"
               title="Refresh live precious metals feed"
+              aria-label="Refresh live precious metals feed"
             >
               <RefreshCw className="w-4 h-4 text-[#D4AF37]" />
             </button>
@@ -219,7 +222,7 @@ export function GoldCalculator() {
             <p className="text-[11px] uppercase tracking-wider text-zinc-500">
               {activeMetal.symbol} Settlement Currency Benchmarks (per oz)
             </p>
-            <div className="grid grid-cols-3 gap-2 text-xs font-mono-tabular">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-mono-tabular">
               {Object.entries(goldSpot.fxRates).map(([code, rate]) => (
                 <div
                   key={code}
@@ -307,7 +310,7 @@ export function GoldCalculator() {
                   key={preset.label}
                   type="button"
                   onClick={() => setPurity(preset.ratio)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
+                  className={`px-3 min-h-[38px] rounded-lg text-xs font-medium border transition ${
                     Math.abs(purity - preset.ratio) < 0.0005
                       ? 'border-[#D4AF37] bg-[#D4AF37]/15 text-[#0B5D3B] dark:text-[#D4AF37]'
                       : 'border-black/10 dark:border-white/15 text-zinc-600 dark:text-zinc-300 hover:border-[#D4AF37]/50'
@@ -319,12 +322,12 @@ export function GoldCalculator() {
             </div>
           </div>
 
-          <div className="p-5 rounded-xl bg-[#0B5D3B]/10 dark:bg-[#D4AF37]/10 border border-[#0B5D3B]/25 dark:border-[#D4AF37]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-4 sm:p-5 rounded-xl bg-[#0B5D3B]/10 dark:bg-[#D4AF37]/10 border border-[#0B5D3B]/25 dark:border-[#D4AF37]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <p className="text-xs text-zinc-600 dark:text-zinc-300">
                 Fine {activeMetal.name} Content: <strong className="font-mono-tabular">{fineGrams.toFixed(2)} g</strong> ({(purity * 1000).toFixed(1)}‰)
               </p>
-              <p className="font-mono-tabular font-extrabold text-2xl sm:text-3xl text-[#0B5D3B] dark:text-[#D4AF37] mt-1">
+              <p className="font-mono-tabular font-extrabold text-2xl sm:text-3xl text-[#0B5D3B] dark:text-[#D4AF37] mt-1 break-words">
                 {formattedConverted}
               </p>
               {currency !== 'USD' && (
@@ -339,7 +342,7 @@ export function GoldCalculator() {
                 setActiveQuoteService(`${activeMetal.name} Trading Desk (${fineGrams.toFixed(1)}g fine @ ${(purity * 1000).toFixed(1)}‰)`);
                 setQuoteModalOpen(true);
               }}
-              className="px-5 py-3 rounded-lg bg-[#D4AF37] hover:bg-[#e5c24f] text-[#121212] font-bold text-xs tracking-wide transition shrink-0 shadow"
+              className="w-full sm:w-auto px-5 min-h-[44px] py-3 rounded-lg bg-[#D4AF37] hover:bg-[#e5c24f] text-[#121212] font-bold text-xs tracking-wide transition shrink-0 shadow text-center"
             >
               Lock Trade Quote
             </button>

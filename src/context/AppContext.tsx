@@ -6,6 +6,11 @@ import { LANGUAGES, TRANSLATIONS, type LanguageCode, type TranslationBundle } fr
 export type PageRoute =
   | 'home'
   | 'about'
+  | 'minerals'
+  | 'mineral-gold'
+  | 'mineral-gemstones'
+  | 'mineral-coltan'
+  | 'mineral-copper-cathode'
   | 'services'
   | 'laboratory'
   | 'investment-programs'
@@ -17,6 +22,53 @@ export type PageRoute =
   | 'portal'
   | 'privacy'
   | 'terms';
+
+export const ROUTE_PATHS: Record<PageRoute, string> = {
+  home: '/',
+  about: '/about',
+  minerals: '/minerals',
+  'mineral-gold': '/minerals/gold',
+  'mineral-gemstones': '/minerals/gemstones',
+  'mineral-coltan': '/minerals/coltan',
+  'mineral-copper-cathode': '/minerals/copper-cathode',
+  services: '/services',
+  laboratory: '/laboratory',
+  'investment-programs': '/investment-programs',
+  'book-slot': '/book-slot',
+  'gold-trading': '/gold-trading',
+  news: '/news',
+  gallery: '/gallery',
+  contact: '/contact',
+  portal: '/portal',
+  privacy: '/privacy',
+  terms: '/terms',
+};
+
+const VALID_PAGES = Object.keys(ROUTE_PATHS) as PageRoute[];
+
+export function getCanonicalUrlForRoute(route: PageRoute): string {
+  const path = ROUTE_PATHS[route] || '/';
+  const origin =
+    typeof window !== 'undefined' && window.location.hostname.includes('nutrienrefinery.com')
+      ? 'https://www.nutrienrefinery.com'
+      : typeof window !== 'undefined'
+        ? window.location.origin
+        : 'https://www.nutrienrefinery.com';
+  return `${origin}${path}`;
+}
+
+function resolveRouteFromLocation(): { route: PageRoute; upgradedFromHash: boolean } {
+  if (typeof window === 'undefined') return { route: 'home', upgradedFromHash: false };
+
+  const hash = window.location.hash.replace('#', '') as PageRoute;
+  if (hash && VALID_PAGES.includes(hash)) {
+    return { route: hash, upgradedFromHash: true };
+  }
+
+  const normalizedPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const matched = VALID_PAGES.find((r) => ROUTE_PATHS[r] === normalizedPath);
+  return { route: matched ?? 'home', upgradedFromHash: false };
+}
 
 export interface MetalBenchmark {
   symbol: 'XAU' | 'XAG' | 'XPT' | 'XPD';
@@ -110,28 +162,15 @@ const DEFAULT_SPOT: GoldSpotState = {
   updatedAt: new Date().toISOString(),
 };
 
-const VALID_PAGES: PageRoute[] = [
-  'home',
-  'about',
-  'services',
-  'laboratory',
-  'investment-programs',
-  'book-slot',
-  'gold-trading',
-  'news',
-  'gallery',
-  'contact',
-  'portal',
-  'privacy',
-  'terms',
-];
-
 const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [page, setPage] = useState<PageRoute>(() => {
-    const hash = window.location.hash.replace('#', '') as PageRoute;
-    return VALID_PAGES.includes(hash) ? hash : 'home';
+    const resolved = resolveRouteFromLocation();
+    if (resolved.upgradedFromHash && typeof window !== 'undefined') {
+      window.history.replaceState(null, '', ROUTE_PATHS[resolved.route]);
+    }
+    return resolved.route;
   });
 
   const [lang, setLangState] = useState<LanguageCode>(() => {
@@ -171,14 +210,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [lang, dir]);
 
   useEffect(() => {
-    const onHashChange = () => {
-      const hash = window.location.hash.replace('#', '') as PageRoute;
-      if (VALID_PAGES.includes(hash)) {
-        setPage(hash);
+    const syncFromLocation = () => {
+      const resolved = resolveRouteFromLocation();
+      if (resolved.upgradedFromHash) {
+        window.history.replaceState(null, '', ROUTE_PATHS[resolved.route]);
       }
+      setPage(resolved.route);
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', syncFromLocation);
+    window.addEventListener('hashchange', syncFromLocation);
+    return () => {
+      window.removeEventListener('popstate', syncFromLocation);
+      window.removeEventListener('hashchange', syncFromLocation);
+    };
   }, []);
 
   const refreshGoldSpot = useCallback(async () => {
@@ -222,7 +266,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setActiveQuoteService(opts.quoteService);
     }
     setPage(route);
-    window.location.hash = route === 'home' ? '' : `#${route}`;
+    const targetPath = ROUTE_PATHS[route] || '/';
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      window.history.pushState(null, '', targetPath);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 

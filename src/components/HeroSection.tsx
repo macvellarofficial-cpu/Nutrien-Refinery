@@ -135,33 +135,35 @@ export function HeroSection() {
             </p>
 
             {/* Primary Magnetic Action Cluster */}
-            <div className="pt-2 flex flex-wrap items-center gap-3.5">
-              <MagneticButton variant="gold" onClick={() => setQuoteModalOpen(true)}>
+            <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+              <MagneticButton variant="gold" onClick={() => setQuoteModalOpen(true)} className="w-full sm:w-auto justify-center">
                 <span>{t.hero.ctaAssay}</span>
                 <ArrowRight className="w-4 h-4" />
               </MagneticButton>
 
-              <MagneticButton variant="emerald" onClick={() => navigate('book-slot')}>
+              <MagneticButton variant="emerald" onClick={() => navigate('book-slot')} className="w-full sm:w-auto justify-center">
                 <CalendarClock className="w-4 h-4" />
                 <span>{t.hero.ctaBookSlot}</span>
               </MagneticButton>
 
-              <button
-                type="button"
-                onClick={() => navigate('investment-programs')}
-                className="px-5 py-3 rounded-lg border border-white/25 bg-white/5 hover:bg-white/15 text-white font-semibold text-xs sm:text-sm transition whitespace-nowrap shrink-0"
-              >
-                {t.hero.ctaAccount}
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => navigate('investment-programs')}
+                  className="flex-1 sm:flex-none px-5 py-3 min-h-[44px] rounded-lg border border-white/25 bg-white/5 hover:bg-white/15 text-white font-semibold text-xs sm:text-sm transition whitespace-nowrap"
+                >
+                  {t.hero.ctaAccount}
+                </button>
 
-              <button
-                type="button"
-                onClick={() => downloadCorporateProfile()}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#F3DF8D] hover:text-white transition whitespace-nowrap shrink-0"
-              >
-                <Download className="w-4 h-4" />
-                <span>{t.hero.ctaProfile}</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => downloadCorporateProfile()}
+                  className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[44px] text-xs font-semibold text-[#F3DF8D] hover:text-white transition whitespace-nowrap"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>{t.hero.ctaProfile}</span>
+                </button>
+              </div>
             </div>
           </motion.div>
 
@@ -172,7 +174,7 @@ export function HeroSection() {
               className="rounded-2xl border border-[#D4AF37]/35 bg-[#141414]/85 luxury-glass p-3.5 shadow-[0_28px_70px_rgba(0,0,0,0.65)] space-y-3"
             >
               {/* Active Viewport Image */}
-              <div className="relative h-64 sm:h-72 rounded-xl overflow-hidden bg-black">
+              <div className="relative h-60 sm:h-72 rounded-xl overflow-hidden bg-black">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={activeSlide.id}
@@ -195,8 +197,9 @@ export function HeroSection() {
                   <button
                     type="button"
                     onClick={() => navigate('laboratory')}
-                    className="p-2.5 rounded-full bg-[#D4AF37] text-[#121212] hover:bg-[#F3DF8D] transition shrink-0"
+                    className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#D4AF37] text-[#121212] hover:bg-[#F3DF8D] transition shrink-0"
                     title="Open Laboratory Video"
+                    aria-label="Open Laboratory Video"
                   >
                     <Play className="w-4 h-4" />
                   </button>
@@ -204,13 +207,13 @@ export function HeroSection() {
               </div>
 
               {/* Interactive Gallery Switcher Tabs */}
-              <div className="grid grid-cols-4 gap-1.5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                 {HERO_SHOWCASE_SLIDES.map((slide, idx) => (
                   <button
                     key={slide.id}
                     type="button"
                     onClick={() => setActiveSlideIdx(idx)}
-                    className={`px-2 py-2 rounded-lg text-[11px] font-semibold transition truncate ${
+                    className={`px-2 py-2 min-h-[40px] rounded-lg text-[11px] font-semibold transition truncate ${
                       idx === activeSlideIdx
                         ? 'bg-[#D4AF37] text-[#121212]'
                         : 'bg-white/5 text-zinc-300 hover:bg-white/10'
@@ -245,16 +248,16 @@ export function HeroSection() {
         </div>
 
         {/* Full-Width Glassmorphism Operational Credentials Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 p-4 rounded-xl border border-white/15 bg-white/[0.04] luxury-glass text-xs">
-          <div className="px-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 p-4 rounded-xl border border-white/15 bg-white/[0.04] luxury-glass text-xs">
+          <div className="px-2 pb-2 sm:pb-0 border-b sm:border-b-0 border-white/10">
             <p className="text-zinc-400 text-[11px]">Statutory Licence</p>
-            <p className="font-mono-tabular font-semibold text-white mt-0.5">MDL20260675 · Reg. 80034175038612</p>
+            <p className="font-mono-tabular font-semibold text-white mt-0.5 break-words">MDL20260675 · Reg. 80034175038612</p>
           </div>
-          <div className="px-2">
+          <div className="px-2 pb-2 sm:pb-0 border-b sm:border-b-0 border-white/10">
             <p className="text-zinc-400 text-[11px]">Refined Purity Output</p>
             <p className="font-mono-tabular font-semibold text-[#F3DF8D] mt-0.5">Up to 999.9‰ Fine Bullion</p>
           </div>
-          <div className="px-2">
+          <div className="px-2 pb-2 sm:pb-0 border-b sm:border-b-0 border-white/10">
             <p className="text-zinc-400 text-[11px]">Analytical Standards</p>
             <p className="font-semibold text-white mt-0.5">ISO-11426 Fire Assay &amp; Niton XRF</p>
           </div>
@@ -266,8 +269,9 @@ export function HeroSection() {
             <button
               type="button"
               onClick={() => navigate('portal')}
-              className="p-2 rounded-lg border border-white/15 hover:border-[#D4AF37] text-[#D4AF37] transition"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg border border-white/15 hover:border-[#D4AF37] text-[#D4AF37] transition shrink-0"
               title="Open Client Portal"
+              aria-label="Open Client Portal"
             >
               <ShieldCheck className="w-4 h-4" />
             </button>

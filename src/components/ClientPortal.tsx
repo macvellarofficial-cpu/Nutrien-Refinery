@@ -324,8 +324,8 @@ export function ClientPortal() {
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       {/* Portal Header */}
-      <div className="p-6 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#171717] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
+      <div className="p-4 sm:p-6 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#171717] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
           <div className="p-1.5 rounded-xl bg-[#121212] border border-[#D4AF37]/40 dark:bg-transparent dark:border-transparent shrink-0">
             <img
               src={OFFICIAL_ASSETS.logoDark}
@@ -333,27 +333,27 @@ export function ClientPortal() {
               className="h-10 w-10 object-contain"
             />
           </div>
-          <div className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0B5D3B] dark:text-[#D4AF37]">
+          <div className="space-y-1 min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#0B5D3B] dark:text-[#D4AF37] truncate">
               {isAdmin ? 'Compliance Administrator' : 'Verified Client Account'} · {user.email}
             </p>
-            <h1 className="font-display font-extrabold text-2xl text-[#121212] dark:text-white">
+            <h1 className="font-display font-extrabold text-xl sm:text-2xl text-[#121212] dark:text-white truncate">
               Welcome, {user.displayName || user.email}
             </h1>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={() => navigate('book-slot')}
-            className="px-4 py-2 rounded bg-[#D4AF37] text-[#121212] font-bold text-xs"
+            className="flex-1 sm:flex-none px-4 min-h-[42px] rounded bg-[#D4AF37] text-[#121212] font-bold text-xs"
           >
             Book Smelting Slot
           </button>
           <button
             type="button"
             onClick={() => void logOut()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-black/15 dark:border-white/15 text-xs font-semibold hover:border-red-500/50"
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[42px] rounded border border-black/15 dark:border-white/15 text-xs font-semibold hover:border-red-500/50"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Sign Out</span>
@@ -362,7 +362,7 @@ export function ClientPortal() {
       </div>
 
       {/* Tab Navigation */}
-      <div className="flex flex-wrap gap-2 border-b border-black/10 dark:border-white/10 pb-3">
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 border-b border-black/10 dark:border-white/10 pb-3">
         {tabs.map((item) => {
           const Icon = item.icon;
           const active = tab === item.id;
@@ -371,14 +371,14 @@ export function ClientPortal() {
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded text-xs font-semibold transition ${
+              className={`inline-flex items-center justify-center sm:justify-start gap-2 px-3.5 sm:px-4 min-h-[42px] rounded text-xs font-semibold transition ${
                 active
                   ? 'bg-[#D4AF37] text-[#121212]'
                   : 'bg-white dark:bg-[#171717] border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-[#D4AF37]/50'
               }`}
             >
-              <Icon className="w-3.5 h-3.5" />
-              <span>{item.label}</span>
+              <Icon className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">{item.label}</span>
             </button>
           );
         })}
@@ -538,10 +538,10 @@ export function ClientPortal() {
       {/* Tab 3: 13-Stage Transaction Tracker */}
       {tab === 'transactions' && (
         <div className="space-y-6">
-          <form onSubmit={handleCreateTx} className="p-5 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#171717] grid grid-cols-1 sm:grid-cols-5 gap-3 items-end text-xs">
+          <form onSubmit={handleCreateTx} className="p-4 sm:p-5 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#171717] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end text-xs">
             <label className="space-y-1 block">
               <span className="font-semibold">Mandate Tier</span>
-              <select value={txTier} onChange={(e) => setTxTier(e.target.value as TransactionRecord['dtaTier'])} className="w-full px-3 py-2 rounded border border-black/15 dark:border-white/15 bg-[#F8F7F4] dark:bg-[#111111]">
+              <select value={txTier} onChange={(e) => setTxTier(e.target.value as TransactionRecord['dtaTier'])} className="w-full px-3 py-2.5 rounded border border-black/15 dark:border-white/15 bg-[#F8F7F4] dark:bg-[#111111] text-sm">
                 <option value="Silver">Silver DTA</option>
                 <option value="Gold">Gold DTA</option>
                 <option value="Platinum">Platinum DTA</option>
@@ -550,17 +550,17 @@ export function ClientPortal() {
             </label>
             <label className="space-y-1 block">
               <span className="font-semibold">Material</span>
-              <input type="text" value={txMaterial} onChange={(e) => setTxMaterial(e.target.value)} className="w-full px-3 py-2 rounded border border-black/15 dark:border-white/15 bg-[#F8F7F4] dark:bg-[#111111]" />
+              <input type="text" value={txMaterial} onChange={(e) => setTxMaterial(e.target.value)} className="w-full px-3 py-2.5 rounded border border-black/15 dark:border-white/15 bg-[#F8F7F4] dark:bg-[#111111] text-sm" />
             </label>
             <label className="space-y-1 block">
               <span className="font-semibold">Gross Weight (g)</span>
-              <input type="number" min={10} value={txWeight} onChange={(e) => setTxWeight(Number(e.target.value))} className="w-full px-3 py-2 rounded border border-black/15 dark:border-white/15 bg-[#F8F7F4] dark:bg-[#111111] font-mono-tabular" />
+              <input type="number" min={10} value={txWeight} onChange={(e) => setTxWeight(Number(e.target.value))} className="w-full px-3 py-2.5 rounded border border-black/15 dark:border-white/15 bg-[#F8F7F4] dark:bg-[#111111] font-mono-tabular text-sm" />
             </label>
             <label className="space-y-1 block">
               <span className="font-semibold">Consignment Note</span>
-              <input type="text" value={txNotes} onChange={(e) => setTxNotes(e.target.value)} placeholder="Lot description" className="w-full px-3 py-2 rounded border border-black/15 dark:border-white/15 bg-[#F8F7F4] dark:bg-[#111111]" />
+              <input type="text" value={txNotes} onChange={(e) => setTxNotes(e.target.value)} placeholder="Lot description" className="w-full px-3 py-2.5 rounded border border-black/15 dark:border-white/15 bg-[#F8F7F4] dark:bg-[#111111] text-sm" />
             </label>
-            <button type="submit" disabled={txCreating} className="py-2.5 px-4 rounded bg-[#0B5D3B] text-white font-semibold flex items-center justify-center gap-1.5">
+            <button type="submit" disabled={txCreating} className="sm:col-span-2 lg:col-span-1 min-h-[44px] py-2.5 px-4 rounded bg-[#0B5D3B] text-white font-semibold flex items-center justify-center gap-1.5">
               <Plus className="w-4 h-4" />
               <span>{txCreating ? 'Creating...' : 'Register Lot'}</span>
             </button>

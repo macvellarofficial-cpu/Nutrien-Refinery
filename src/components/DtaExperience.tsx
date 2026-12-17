@@ -157,9 +157,35 @@ export function DtaExperience() {
         })}
       </div>
 
-      {/* Animated Tier Benefit Comparison Table */}
-      <ScrollReveal direction="up" className="rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#161616] overflow-x-auto">
-        <table className="w-full text-xs text-left border-collapse min-w-[680px]">
+      {/* Tier Benefit Comparison: Mobile Cards + Desktop Matrix */}
+      <div className="md:hidden space-y-3">
+        {[
+          { label: 'Priority Refining', key: 'priorityRefining' as const },
+          { label: 'Dedicated Production Slots', key: 'dedicatedSlots' as const },
+          { label: 'Secure Vault Storage', key: 'vaultStorage' as const },
+          { label: 'Export Handling', key: 'exportHandling' as const },
+          { label: 'Laboratory Processing', key: 'fastProcessing' as const },
+        ].map((row) => (
+          <div key={row.key} className="p-4 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#161616] space-y-2.5 text-xs">
+            <p className="font-display font-bold text-sm text-[#121212] dark:text-white border-b border-black/10 dark:border-white/10 pb-2">
+              {row.label}
+            </p>
+            <div className="space-y-1.5">
+              {DTA_TIERS.map((tItem) => (
+                <div key={tItem.id} className="flex items-start justify-between gap-3">
+                  <span className={`font-semibold shrink-0 ${tItem.id === 'Gold' ? 'text-[#0B5D3B] dark:text-[#D4AF37]' : 'text-zinc-500'}`}>
+                    {tItem.id}:
+                  </span>
+                  <span className="text-right text-zinc-700 dark:text-zinc-300">{tItem.benefits[row.key]}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <ScrollReveal direction="up" className="hidden md:block rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#161616] overflow-x-auto">
+        <table className="w-full text-xs text-left border-collapse">
           <thead>
             <tr className="border-b border-black/10 dark:border-white/10 bg-[#F8F7F4] dark:bg-[#121212]">
               <th className="p-4 font-display font-bold text-sm">Benefit Dimension</th>

@@ -37,6 +37,14 @@ export const OFFICIAL_ASSETS = {
   granuleTrayB: '/assets/aistudio/vlcsnap-2025-11-23-01h47m43s296_5854280b.png',
   stampedKiloBarsA: '/assets/aistudio/WhatsApp_Image_2025-08-28_at_13.34.37_1372dbec_a4bdd80c.jpg',
   stampedKiloBarsB: '/assets/aistudio/WhatsApp_Image_2025-08-28_at_13.34.37_aa88c5ce_207bd788.jpg',
+  gemstonesRough: '/assets/minerals/gemstones_rough.jpg',
+  gemstonesZambia: '/assets/minerals/gemstones_zambia.jpg',
+  gemstonesFaceted: '/assets/minerals/gemstones_faceted.jpg',
+  coltanSpecimen: '/assets/minerals/coltan_specimen.jpg',
+  coltanOre: '/assets/minerals/coltan_ore.jpg',
+  coltanMine: '/assets/minerals/coltan_mine.jpg',
+  copperCathodes: '/assets/minerals/copper_cathodes.png',
+  copperCrystals: '/assets/minerals/copper_crystals.jpg',
 };
 
 export interface RefineryStat {

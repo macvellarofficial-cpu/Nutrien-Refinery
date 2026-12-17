@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react';
 import { AlertTriangle, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { AppProvider, useApp, type PageRoute } from './context/AppContext.tsx';
+import {
+  AppProvider,
+  getCanonicalUrlForRoute,
+  ROUTE_PATHS,
+  useApp,
+  type PageRoute,
+} from './context/AppContext.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import { LoadingScreen } from './components/LoadingScreen.tsx';
 import { Navbar } from './components/Navbar.tsx';
@@ -25,10 +31,16 @@ import {
   NewsPage,
   ServicesPage,
 } from './components/Pages.tsx';
+import { MineralDetailPage, MineralDivisionsHubPage } from './components/MineralDivisionsPages.tsx';
 
 const ROUTE_TITLES: Record<PageRoute, string> = {
   home: 'Nutrien Refinery – Uganda Gold Refinery, Assaying & Trading',
   about: 'About Nutrien Minerals Limited (Reg. 80034175038612) | Nutrien Refinery',
+  minerals: 'Mineral Divisions – Gold, Gemstones, Coltan & Copper | Nutrien',
+  'mineral-gold': 'African Gold Refining & Assaying | Nutrien Refinery Uganda',
+  'mineral-gemstones': 'Ethical African Gemstones Processing & Export | Nutrien',
+  'mineral-coltan': 'Traceable Coltan (Ta2O5) Assay & Export | Nutrien Refinery',
+  'mineral-copper-cathode': '99.99% LME Grade A Copper Cathodes Africa | Nutrien Refinery',
   services: 'Refining, Smelting, Assaying & Vault Services | Nutrien Refinery',
   laboratory: 'Gold Assay & Metallurgical Laboratory | Nutrien Refinery',
   'investment-programs': 'Dedicated Transaction Accounts (DTA) | Nutrien Refinery',
@@ -79,7 +91,20 @@ function ActivePageRouter() {
   const { page } = useApp();
 
   useEffect(() => {
-    document.title = ROUTE_TITLES[page] || ROUTE_TITLES.home;
+    const pageTitle = ROUTE_TITLES[page] || ROUTE_TITLES.home;
+    const canonicalUrl = `https://www.nutrienrefinery.com${ROUTE_PATHS[page] || '/'}`;
+    document.title = pageTitle;
+
+    let canonicalEl = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute('href', canonicalUrl);
+
+    const ogUrl = document.head.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
 
     const existing = document.getElementById('dynamic-breadcrumb-jsonld');
     if (existing) existing.remove();
@@ -102,8 +127,10 @@ function ActivePageRouter() {
               {
                 '@type': 'ListItem',
                 position: 2,
-                name: ROUTE_TITLES[page],
-                item: `https://www.nutrienrefinery.com/#${page}`,
+                name: pageTitle,
+                item: getCanonicalUrlForRoute(page).includes('nutrienrefinery.com')
+                  ? getCanonicalUrlForRoute(page)
+                  : canonicalUrl,
               },
             ]
           : []),
@@ -122,6 +149,16 @@ function ActivePageRouter() {
         return <HomePage />;
       case 'about':
         return <AboutPage />;
+      case 'minerals':
+        return <MineralDivisionsHubPage />;
+      case 'mineral-gold':
+        return <MineralDetailPage route="mineral-gold" />;
+      case 'mineral-gemstones':
+        return <MineralDetailPage route="mineral-gemstones" />;
+      case 'mineral-coltan':
+        return <MineralDetailPage route="mineral-coltan" />;
+      case 'mineral-copper-cathode':
+        return <MineralDetailPage route="mineral-copper-cathode" />;
       case 'services':
         return <ServicesPage />;
       case 'laboratory':

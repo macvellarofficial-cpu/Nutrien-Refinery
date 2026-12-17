@@ -14,19 +14,29 @@ export function PrintableInvoiceModal() {
   )}`;
 
   return (
-    <div className="fixed inset-0 z-[90] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-      <div className="w-full max-w-3xl bg-white text-[#121212] rounded-xl shadow-2xl overflow-hidden my-6 border border-[#D4AF37]/40">
+    <div className="fixed inset-0 z-[90] bg-black/75 backdrop-blur-sm flex items-start sm:items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
+      <div className="w-full max-w-3xl max-h-[94dvh] overflow-y-auto bg-white text-[#121212] rounded-xl shadow-2xl my-auto border border-[#D4AF37]/40">
         {/* Top Action Toolbar (Hidden when printing) */}
-        <div className="no-print flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-[#121212] text-white border-b border-white/10">
-          <div className="flex items-center gap-2 text-xs text-emerald-400 font-semibold">
-            <CheckCircle2 className="w-4 h-4" />
-            <span>Slot Reserved &amp; Dispatched to {COMPANY_INFO.email}</span>
+        <div className="sticky top-0 z-10 no-print flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-4 sm:px-6 py-3.5 bg-[#121212] text-white border-b border-white/10">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs text-emerald-400 font-semibold">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span className="truncate">Dispatched to {COMPANY_INFO.email}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setActiveInvoice(null)}
+              className="sm:hidden min-w-[40px] min-h-[40px] flex items-center justify-center rounded hover:bg-white/10 text-zinc-300 shrink-0"
+              aria-label="Close Invoice"
+            >
+              <X className="w-4 h-4" />
+            </button>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-[#D4AF37] hover:bg-[#e5c24f] text-[#121212] font-bold text-xs transition"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] rounded bg-[#D4AF37] hover:bg-[#e5c24f] text-[#121212] font-bold text-xs transition"
             >
               <Printer className="w-4 h-4" />
               <span>{t.common.printInvoice}</span>
@@ -34,14 +44,14 @@ export function PrintableInvoiceModal() {
             <button
               type="button"
               onClick={() => downloadBookingInvoiceHtml(activeInvoice)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-white/20 hover:bg-white/10 text-white font-semibold text-xs transition"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] rounded border border-white/20 hover:bg-white/10 text-white font-semibold text-xs transition"
             >
               <Download className="w-4 h-4" />
               <span>Download HTML</span>
             </button>
             <a
               href={mailtoHref}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-white/20 hover:bg-white/10 text-zinc-200 text-xs transition"
+              className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[40px] rounded border border-white/20 hover:bg-white/10 text-zinc-200 text-xs transition"
             >
               <Mail className="w-4 h-4 text-[#D4AF37]" />
               <span>Email Copy</span>
@@ -49,7 +59,7 @@ export function PrintableInvoiceModal() {
             <button
               type="button"
               onClick={() => setActiveInvoice(null)}
-              className="p-2 rounded hover:bg-white/10 text-zinc-300"
+              className="hidden sm:inline-flex min-w-[40px] min-h-[40px] items-center justify-center rounded hover:bg-white/10 text-zinc-300"
               aria-label="Close Invoice"
             >
               <X className="w-4 h-4" />
@@ -58,7 +68,7 @@ export function PrintableInvoiceModal() {
         </div>
 
         {/* Printable A4 Invoice Document */}
-        <div id="printable-invoice-root" className="p-8 sm:p-10 space-y-6 bg-white text-[#121212]">
+        <div id="printable-invoice-root" className="p-5 sm:p-10 space-y-6 bg-white text-[#121212]">
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 border-b-2 border-[#D4AF37] pb-6">
             <div className="space-y-2">
