@@ -16,8 +16,8 @@ export const COMPANY_INFO = {
 };
 
 export const OFFICIAL_ASSETS = {
-  logoDark: '/assets/aistudio/nutrien_logo-1_7b9a5db0.png',
-  logoDarkAlt: '/assets/aistudio/nutrien_logo-1__1__7b9a5db0.png',
+  logoDark: '/assets/aistudio/app_icon_b93fccc4.png',
+  logoDarkAlt: '/assets/aistudio/nutrien_logo-1_7b9a5db0.png',
   logoLight: '/assets/aistudio/nutrien_logo-2__1__fe29641c.png',
   heroVideo: '/assets/aistudio/nutrien_gold_refinery_hero_f00ffdf6.mp4',
   labXrfVideo: '/assets/aistudio/Gold_delivery_in_qatar_from_afrimex_mineral_dealers_purity_test_bef63afb.mp4',
@@ -716,4 +716,192 @@ export const LAB_TELEMETRY_SPECS = [
   { label: 'Analytical Repeatability', value: '±0.01 %', unit: 'Fineness Variance' },
   { label: 'Witness Sampling', value: '3-Way Sealed', unit: 'Client · Lab · Umpire' },
 ];
+
+export type TrustCrestId =
+  | 'bou'
+  | 'memd'
+  | 'ursb'
+  | 'iso'
+  | 'lbma'
+  | 'oecd'
+  | 'icglr'
+  | 'dmcc'
+  | 'zurich'
+  | 'mines'
+  | 'logistics'
+  | 'thermo';
+
+export interface TrustEcosystemItem {
+  id: TrustCrestId;
+  name: string;
+  shortTitle: string;
+  category: string;
+  roleLine: string;
+  credentialCode: string;
+  logoSrc: string;
+  logoSurface: 'light' | 'teal' | 'navy' | 'photo';
+  summary: string;
+  targetRoute: 'about' | 'laboratory' | 'services' | 'investment-programs' | 'gold-trading';
+  actionLabel: string;
+}
+
+export const TRUST_ECOSYSTEM_ITEMS: TrustEcosystemItem[] = [
+  {
+    id: 'memd',
+    name: 'Ministry of Energy & Mineral Development',
+    shortTitle: 'MEMD Uganda',
+    category: 'Statutory Authority',
+    roleLine: 'Precious Metals Licence · MDL20260675',
+    credentialCode: 'MDL20260675',
+    logoSrc: '/assets/trust/memd.png',
+    logoSurface: 'light',
+    summary: 'Nutrien Minerals Limited operates under Precious Metals Dealer Licence MDL20260675, governing legal mineral acquisition, smelting, assay certification, and licensed bullion exports.',
+    targetRoute: 'about',
+    actionLabel: 'Verify Statutory Licence',
+  },
+  {
+    id: 'bou',
+    name: 'Bank of Uganda',
+    shortTitle: 'Bank of Uganda',
+    category: 'Central Bank Alignment',
+    roleLine: 'Monetary & AML Governance Framework',
+    credentialCode: 'FX · AML',
+    logoSrc: '/assets/trust/bou.webp',
+    logoSurface: 'light',
+    summary: 'Cross-border bullion settlements, foreign exchange remittances, and commercial treasury flows adhere strictly to Bank of Uganda financial transparency and anti-money laundering reporting directives.',
+    targetRoute: 'gold-trading',
+    actionLabel: 'Explore Bullion Settlement',
+  },
+  {
+    id: 'ursb',
+    name: 'Uganda Registration Services Bureau',
+    shortTitle: 'URSB Registry',
+    category: 'Corporate Registry',
+    roleLine: 'Incorporated Entity · Reg. 80034175038612',
+    credentialCode: '80034175038612',
+    logoSrc: '/assets/trust/ursb.jpg',
+    logoSurface: 'light',
+    summary: 'Fully incorporated Ugandan corporate entity registered under Company Registration Number 80034175038612 with publicly auditable directors and statutory filings.',
+    targetRoute: 'about',
+    actionLabel: 'View Corporate Credentials',
+  },
+  {
+    id: 'iso',
+    name: 'International Organization for Standardization',
+    shortTitle: 'ISO 9001 & 17025',
+    category: 'Metallurgical Standard',
+    roleLine: 'Quality & Cupellation Fire Assay Protocols',
+    credentialCode: 'ISO-11426',
+    logoSrc: '/assets/trust/iso.svg',
+    logoSurface: 'light',
+    summary: 'Refining mass-balance documentation and laboratory fire assay cupellation follow ISO 11426 and ISO/IEC 17025 calibration, repeatability, and laboratory witness protocols.',
+    targetRoute: 'laboratory',
+    actionLabel: 'Inspect Assay Laboratory',
+  },
+  {
+    id: 'lbma',
+    name: 'LBMA Responsible Gold Guidance',
+    shortTitle: 'LBMA Framework',
+    category: 'Bullion Benchmark',
+    roleLine: 'Spot Reference & Sourcing Alignment',
+    credentialCode: '999.9‰ Au',
+    logoSrc: '/assets/trust/lbma.svg',
+    logoSurface: 'teal',
+    summary: 'Pricing benchmarks, doré reconciliation, and supply-chain KYC due diligence are benchmarked to London Bullion Market Association (LBMA) Responsible Gold Guidance standards.',
+    targetRoute: 'gold-trading',
+    actionLabel: 'Open Live Market Desk',
+  },
+  {
+    id: 'oecd',
+    name: 'OECD Mineral Supply Chain Guidance',
+    shortTitle: 'OECD Five-Step',
+    category: 'Due Diligence',
+    roleLine: 'Conflict-Free Origin & Traceability',
+    credentialCode: '5-Step Audit',
+    logoSrc: '/assets/trust/oecd.svg',
+    logoSurface: 'light',
+    summary: 'Every lot entering Bwebajja completes 5-step OECD supply-chain risk screening, beneficial ownership verification, and documented mine-to-vault chain of custody.',
+    targetRoute: 'about',
+    actionLabel: 'Read Compliance Charter',
+  },
+  {
+    id: 'icglr',
+    name: 'ICGLR Regional Certification',
+    shortTitle: 'ICGLR Origin',
+    category: 'Regional Traceability',
+    roleLine: 'Great Lakes Mineral Origin Verification',
+    credentialCode: 'Origin Sealed',
+    logoSrc: '/assets/trust/icglr.png',
+    logoSurface: 'light',
+    summary: 'Supports International Conference on the Great Lakes Region mineral tracking and tamper-evident export lot documentation for cross-border East African consignments.',
+    targetRoute: 'services',
+    actionLabel: 'Explore Export Logistics',
+  },
+  {
+    id: 'dmcc',
+    name: 'DMCC Dubai Bullion Corridor',
+    shortTitle: 'DMCC Dubai Desk',
+    category: 'Global Trade Corridor',
+    roleLine: 'MENA Clearing & Refined Bar Offtake',
+    credentialCode: 'DXB Corridor',
+    logoSrc: '/assets/trust/dmcc.jpg',
+    logoSurface: 'navy',
+    summary: 'Direct Entebbe-to-Dubai insured airfreight corridor connecting Kampala doré refining with DMCC-zone bullion wholesalers, clearing houses, and institutional buyers.',
+    targetRoute: 'investment-programs',
+    actionLabel: 'Review DTA Corridors',
+  },
+  {
+    id: 'zurich',
+    name: 'Swiss & European Good-Delivery Benchmark',
+    shortTitle: 'Valcambi & Zurich Desk',
+    category: 'Swiss Refining Benchmark',
+    roleLine: '999.9‰ Fine Gold Spec & Clearing Corridors',
+    credentialCode: 'ZRH Clearing',
+    logoSrc: '/assets/trust/valcambi.svg',
+    logoSurface: 'light',
+    summary: 'Finished bullion purity tolerances, assay umpiring, and institutional settlement workflows align with European and Swiss Good-Delivery refinery specifications.',
+    targetRoute: 'investment-programs',
+    actionLabel: 'Open DTA Account',
+  },
+  {
+    id: 'mines',
+    name: 'East African & Great Lakes Mine Sites',
+    shortTitle: 'Regional Mine Sites',
+    category: 'Upstream Producers',
+    roleLine: 'Karamoja · Mubende · Buhweju · Busia',
+    credentialCode: '145+ Suppliers',
+    logoSrc: '/assets/aistudio/BLACK_COVER_632795cf.png',
+    logoSurface: 'photo',
+    summary: 'Direct commercial smelting and transparent spot purchasing for licensed small-scale, artisanal cooperatives, and industrial mining concessions across Uganda and East Africa.',
+    targetRoute: 'services',
+    actionLabel: 'View Refining Services',
+  },
+  {
+    id: 'logistics',
+    name: "Brink's Global Bullion & Armored Transit",
+    shortTitle: "Brink's Vault Transit",
+    category: 'Security & Custody',
+    roleLine: 'Insured Bonded Vault & Entebbe Export',
+    credentialCode: 'All-Risk Insured',
+    logoSrc: '/assets/trust/brinks.svg',
+    logoSurface: 'light',
+    summary: 'Coordinated armored courier transfers from Akright City to Entebbe International Airport customs sealing with Lloyd’s-aligned all-risk bullion transit insurance.',
+    targetRoute: 'services',
+    actionLabel: 'Review Vault Logistics',
+  },
+  {
+    id: 'thermo',
+    name: 'Thermo Fisher Scientific (Niton XL2 Lab)',
+    shortTitle: 'Thermo Scientific XRF',
+    category: 'Analytical Hardware',
+    roleLine: 'Non-Destructive Multi-Element Spectroscopy',
+    credentialCode: 'Niton XL2',
+    logoSrc: '/assets/trust/thermo.svg',
+    logoSurface: 'light',
+    summary: 'Calibrated Thermo Scientific Niton XL2 XRF spectroscopy provides rapid screening for Gold (Au), Silver (Ag), Platinum (Pt), and Palladium (Pd) prior to crucible homogenization.',
+    targetRoute: 'laboratory',
+    actionLabel: 'Enter Lab Console',
+  },
+];
+
 

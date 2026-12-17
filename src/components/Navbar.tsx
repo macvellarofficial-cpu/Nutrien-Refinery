@@ -50,11 +50,19 @@ export function Navbar() {
           onClick={() => go('home')}
           className="flex items-center gap-3 shrink-0 whitespace-nowrap text-left group"
         >
-          <img
-            src={theme === 'dark' ? OFFICIAL_ASSETS.logoDark : OFFICIAL_ASSETS.logoLight}
-            alt="Nutrien Refinery"
-            className="h-9 w-auto object-contain"
-          />
+          <div
+            className={
+              theme === 'light'
+                ? 'p-1.5 rounded-lg bg-[#121212] border border-[#D4AF37]/45 shadow-sm transition-colors'
+                : 'transition-colors'
+            }
+          >
+            <img
+              src={OFFICIAL_ASSETS.logoDark}
+              alt="Nutrien Refinery"
+              className={theme === 'light' ? 'h-8 w-8 object-contain' : 'h-10 w-10 object-contain'}
+            />
+          </div>
           <div className="leading-tight">
             <span className="block font-display font-extrabold text-sm tracking-wider uppercase text-[#121212] dark:text-white group-hover:text-[#D4AF37] transition-colors">
               Nutrien Refinery

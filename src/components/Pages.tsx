@@ -32,6 +32,7 @@ import {
 import { downloadCorporateProfile } from '../lib/documents.ts';
 import { submitInquiry } from '../lib/firebase.ts';
 import { HeroSection } from './HeroSection.tsx';
+import { InstitutionalTrustMarquee } from './InstitutionalTrustMarquee.tsx';
 import { LiveStatsSection } from './LiveStatsSection.tsx';
 import { InteractiveServicesSection } from './InteractiveServicesSection.tsx';
 import { LaboratoryConsole } from './LaboratoryConsole.tsx';
@@ -49,6 +50,7 @@ export function HomePage() {
   return (
     <div>
       <HeroSection />
+      <InstitutionalTrustMarquee />
       <LiveStatsSection />
 
       {/* Operations Spotlight & Before/After Refining Showcase */}

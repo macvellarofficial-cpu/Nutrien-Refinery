@@ -97,10 +97,26 @@
   animation-play-state: paused;
 }
 
+.animate-trust-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 48s linear infinite;
+  will-change: transform;
+}
+
+.trust-marquee-wrapper:hover .animate-trust-marquee,
+.trust-marquee-wrapper:focus-within .animate-trust-marquee {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gold-shimmer,
-  .animate-ticker {
+  .animate-ticker,
+  .animate-trust-marquee {
     animation: none !important;
+  }
+  .trust-marquee-wrapper {
+    overflow-x: auto !important;
   }
   .luxury-card:hover {
     transform: none !important;

@@ -273,11 +273,13 @@ export function ClientPortal() {
     return (
       <section className="max-w-xl mx-auto px-4 py-20">
         <div className="p-8 rounded-2xl border border-[#D4AF37]/35 bg-white dark:bg-[#171717] shadow-xl text-center space-y-6">
-          <img
-            src={OFFICIAL_ASSETS.logoDark}
-            alt="Nutrien Refinery"
-            className="h-14 w-auto mx-auto bg-[#121212] p-2 rounded"
-          />
+          <div className="inline-flex p-2.5 rounded-xl bg-[#121212] border border-[#D4AF37]/40 shadow-md mx-auto">
+            <img
+              src={OFFICIAL_ASSETS.logoDark}
+              alt="Nutrien Refinery"
+              className="h-12 w-12 object-contain"
+            />
+          </div>
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0B5D3B] dark:text-[#D4AF37]">
               Encrypted Client &amp; Compliance Desk
@@ -323,13 +325,22 @@ export function ClientPortal() {
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       {/* Portal Header */}
       <div className="p-6 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#171717] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0B5D3B] dark:text-[#D4AF37]">
-            {isAdmin ? 'Compliance Administrator' : 'Verified Client Account'} · {user.email}
-          </p>
-          <h1 className="font-display font-extrabold text-2xl text-[#121212] dark:text-white">
-            Welcome, {user.displayName || user.email}
-          </h1>
+        <div className="flex items-center gap-4">
+          <div className="p-1.5 rounded-xl bg-[#121212] border border-[#D4AF37]/40 dark:bg-transparent dark:border-transparent shrink-0">
+            <img
+              src={OFFICIAL_ASSETS.logoDark}
+              alt="Nutrien Refinery"
+              className="h-10 w-10 object-contain"
+            />
+          </div>
+          <div className="space-y-1">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0B5D3B] dark:text-[#D4AF37]">
+              {isAdmin ? 'Compliance Administrator' : 'Verified Client Account'} · {user.email}
+            </p>
+            <h1 className="font-display font-extrabold text-2xl text-[#121212] dark:text-white">
+              Welcome, {user.displayName || user.email}
+            </h1>
+          </div>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <button

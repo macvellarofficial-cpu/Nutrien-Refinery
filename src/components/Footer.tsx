@@ -73,7 +73,7 @@ export function Footer() {
               alt="Nutrien Refinery"
               whileHover={{ scale: 1.06, rotate: 2 }}
               transition={{ type: 'spring', stiffness: 260 }}
-              className="h-12 w-auto object-contain cursor-pointer"
+              className="h-12 w-12 object-contain cursor-pointer"
               onClick={() => navigate('home')}
             />
             <div>
